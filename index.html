@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#111019" />
+  <meta name="description" content="Explore 10,400 interactive CSS effects, animations, and components in XCSS — a playground for modern frontend craft." />
+  <title>XCSS — Interactive CSS Effects Library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23be9bff'/%3E%3Cstop offset='1' stop-color='%23ff8acb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%231a1724'/%3E%3Cpath d='M15 18l14 14-14 14M35 18h14L35 46h14' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{const t=localStorage.getItem('xcss-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';const l=localStorage.getItem('xcss-language');if(l)document.documentElement.lang=l;}catch(e){}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="XCSS home">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span class="brand-word">XCSS<span class="brand-period">.</span></span>
+        <span class="brand-beta">LIBRARY</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#effects" data-nav="effects" data-i18n="navEffects">Effects</a>
+        <a class="nav-link" href="#categories" data-nav="categories" data-i18n="navCategories">Categories</a>
+        <a class="nav-link" href="#saved" data-nav="saved"><span data-i18n="navSaved">Saved</span><span id="saved-nav-count" class="nav-count">0</span></a>
+        <a class="nav-link" href="#recent" data-nav="recent" data-i18n="navRecent">Recent</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-button language-button" id="language-toggle" aria-label="Switch language" title="Switch language">FA</button>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme"><span id="theme-icon">☼</span></button>
+        <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer"><span class="github-dot"></span><span data-i18n="navOpenSource">Open source</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="home">
+        <canvas id="particle-canvas" aria-hidden="true"></canvas>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="heroEyebrow">THE INTERACTIVE CSS PLAYGROUND</span><span class="eyebrow-version">v1.0</span></div>
+          <h1><span data-i18n="heroLine1">CSS, without</span><br /><span class="gradient-text" data-i18n="heroLine2">the boring part.</span></h1>
+          <p class="hero-lede" data-i18n="heroDescription">A universe of micro-interactions, beautiful motion, and ready-to-use components. Explore it, remix it, make it yours.</p>
+          <form class="hero-search" id="hero-search-form" role="search">
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="hero-search-input" data-i18n="searchLabel">Search effects</label>
+            <input id="hero-search-input" type="search" autocomplete="off" placeholder="Search 10,400 effects...  (try ‘glow’ or ‘loader’)" data-i18n-placeholder="searchPlaceholder" />
+            <kbd>↵</kbd>
+            <button type="button" class="search-clear" id="hero-search-clear" aria-label="Clear search" hidden>×</button>
+          </form>
+          <div class="hero-search-hints"><span data-i18n="trySearch">Try:</span><button type="button" class="hint-chip" data-search="glow">glow</button><button type="button" class="hint-chip" data-search="loader">loader</button><button type="button" class="hint-chip" data-search="glass">glass</button><button type="button" class="hint-chip" data-search="3d">3D</button></div>
+          <div class="hero-cta-row"><a class="primary-button" href="#effects"><span data-i18n="exploreLibrary">Explore the library</span><span aria-hidden="true">↘</span></a><a class="text-link" href="#categories"><span data-i18n="browseCategories">Browse categories</span><span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-art" aria-label="Animated CSS effect previews">
+          <div class="hero-art-orbit orbit-one"></div><div class="hero-art-orbit orbit-two"></div>
+          <div class="hero-floating-card hero-card-a"><span class="mini-label">HOVER / 024</span><div class="mini-demo mini-neon-button">Hover me<span>↗</span></div><span class="mini-caption">Magnetic glow</span></div>
+          <div class="hero-floating-card hero-card-b"><span class="mini-label">MOTION / 108</span><div class="mini-loader"><i></i><i></i><i></i><i></i><i></i></div><span class="mini-caption">Elastic loader</span></div>
+          <div class="hero-floating-card hero-card-c"><span class="mini-label">SURFACE / 312</span><div class="mini-glass"><span></span><span></span><span></span></div><span class="mini-caption">Liquid glass</span></div>
+          <div class="hero-orb orb-a"></div><div class="hero-orb orb-b"></div><div class="hero-cross">✳</div>
+          <div class="hero-art-foot"><span class="status-dot"></span><span data-i18n="livePreview">LIVE PREVIEW SYSTEM</span><span class="art-foot-line"></span><span>CSS · HTML · JS</span></div>
+        </div>
+        <div class="hero-bottomline"><span><span class="line-mark">✳</span> <span data-i18n="builtForDevs">BUILT FOR PEOPLE WHO BUILD</span></span><span class="hero-scroll-hint"><span data-i18n="scrollToExplore">SCROLL TO EXPLORE</span><span class="scroll-arrow">↓</span></span></div>
+      </section>
+
+      <section class="stats-strip" aria-label="Library statistics">
+        <div class="stat-cell"><span class="stat-number" id="stat-total">10,400</span><span class="stat-label" data-i18n="statEffects">EFFECTS & COMPONENTS</span></div>
+        <div class="stat-cell"><span class="stat-number" id="stat-categories">65</span><span class="stat-label" data-i18n="statCategories">CURATED CATEGORIES</span></div>
+        <div class="stat-cell"><span class="stat-number">100%</span><span class="stat-label" data-i18n="statInteractive">INTERACTIVE PREVIEWS</span></div>
+        <div class="stat-cell stat-note"><span class="stat-icon">✦</span><span data-i18n="statNote">Made to be explored. Built to be shipped.</span></div>
+      </section>
+
+      <section class="category-section section-wrap" id="categories">
+        <div class="section-heading compact-heading"><div><span class="section-kicker" data-i18n="categoryKicker">FIND YOUR FLOW</span><h2 data-i18n="categoryTitle">A category for every idea.</h2></div><button class="subtle-link" id="view-all-categories" type="button"><span data-i18n="viewAllCategories">View all categories</span><span>↗</span></button></div>
+        <div class="category-rail" id="category-rail" aria-label="Effect categories"></div>
+      </section>
+
+      <section class="library-section section-wrap" id="effects">
+        <div class="section-heading library-heading"><div><span class="section-kicker" data-i18n="libraryKicker">THE COLLECTION</span><h2 data-i18n="libraryTitle">The effects library<span class="heading-period">.</span></h2><p class="section-description" data-i18n="libraryDescription">Small details. Big difference. Find the perfect finishing touch.</p></div><div class="library-heading-side"><span class="live-status"><span class="status-dot"></span><span data-i18n="libraryLive">LIBRARY LIVE</span></span><span class="heading-microcopy" data-i18n="updatedContinuously">10,400 effects · 400 new additions</span></div></div>
+        <div class="library-toolbar">
+          <div class="library-search-wrap"><span class="search-glyph">⌕</span><label class="sr-only" for="library-search" data-i18n="searchLibrary">Search the library</label><input type="search" id="library-search" placeholder="Search by name, tag, technique..." data-i18n-placeholder="librarySearchPlaceholder" autocomplete="off" /><button id="clear-library-search" class="input-clear" type="button" aria-label="Clear search" hidden>×</button><span class="search-shortcut"><kbd>/</kbd></span></div>
+          <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel"><span class="filter-icon">☷</span><span data-i18n="filters">Filters</span><span id="active-filter-count" class="filter-count" hidden>0</span></button>
+          <label class="sort-control"><span data-i18n="sortBy">Sort by</span><select id="sort-select"><option value="popular" data-i18n="sortPopular">Popular</option><option value="rated" data-i18n="sortHighestRated">Highest rated</option><option value="saved" data-i18n="sortMostSaved">Most saved</option><option value="newest" data-i18n="sortNewest">Newest</option><option value="oldest" data-i18n="sortOldest">Oldest</option><option value="az" data-i18n="sortAZ">A–Z</option><option value="za" data-i18n="sortZA">Z–A</option><option value="random" data-i18n="sortRandom">Random</option></select></label>
+          <button class="view-toggle" id="view-toggle" aria-label="Switch grid density" title="Switch grid density"><span class="grid-view-icon">▦</span></button>
+        </div>
+        <div class="filter-panel" id="filter-panel" hidden>
+          <div class="filter-group"><label for="filter-category" data-i18n="filterCategory">Category</label><select id="filter-category"><option value="" data-i18n="allCategories">All categories</option></select></div>
+          <div class="filter-group"><label for="filter-style" data-i18n="filterStyle">Style</label><select id="filter-style"><option value="" data-i18n="allStyles">All styles</option></select></div>
+          <div class="filter-group"><label for="filter-difficulty" data-i18n="filterDifficulty">Difficulty</label><select id="filter-difficulty"><option value="" data-i18n="allLevels">All levels</option><option value="Beginner" data-i18n="difficultyBeginner">Beginner</option><option value="Intermediate" data-i18n="difficultyIntermediate">Intermediate</option><option value="Advanced" data-i18n="difficultyAdvanced">Advanced</option></select></div>
+          <div class="filter-group"><label for="filter-motion" data-i18n="filterMotion">Animation type</label><select id="filter-motion"><option value="" data-i18n="allMotion">All motion</option><option value="continuous" data-i18n="motionContinuous">Continuous</option><option value="hover" data-i18n="motionHover">Hover</option><option value="state" data-i18n="motionState">State change</option><option value="reveal" data-i18n="motionReveal">Reveal</option></select></div>
+          <div class="filter-checks"><label class="filter-check"><input id="filter-css-only" type="checkbox" /><span class="custom-check"></span><span data-i18n="cssOnly">CSS only</span></label><label class="filter-check"><input id="filter-interactive" type="checkbox" /><span class="custom-check"></span><span data-i18n="interactiveOnly">Interactive</span></label><label class="filter-check"><input id="filter-3d" type="checkbox" /><span class="custom-check"></span><span data-i18n="threeDOnly">3D</span></label></div>
+          <button class="reset-filters" id="reset-filters" type="button" data-i18n="resetFilters">Reset all</button>
+        </div>
+        <div class="results-toolbar"><div class="results-caption"><span id="results-count">Showing 24 of 10,400 effects</span><div id="active-chips" class="active-chips"></div></div><div class="page-size-control"><label for="page-size" data-i18n="perPage">Per page</label><select id="page-size"><option>24</option><option>36</option><option>48</option></select></div></div>
+        <div class="effects-grid" id="effects-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-illustration"><span>⌕</span><i></i><i></i><i></i></div><h3 data-i18n="emptyTitle">Nothing in this orbit.</h3><p data-i18n="emptyDescription">Try a different search or loosen your filters.</p><button class="primary-button small-button" id="empty-reset" type="button" data-i18n="clearFilters">Clear filters</button></div>
+        <div class="pagination-wrap"><div class="pagination" id="pagination"></div><span class="pagination-note" id="pagination-note">10,400 effects · every page has something new</span></div>
+      </section>
+
+      <section class="saved-section section-wrap utility-view" id="saved" hidden>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="savedKicker">YOUR PERSONAL COLLECTION</span><h2 data-i18n="savedTitle">Saved effects<span class="heading-period">.</span></h2><p class="section-description" data-i18n="savedDescription">Keep the details you want to come back to.</p></div><span class="count-pill" id="saved-count">0 saved</span></div>
+        <div class="utility-tools"><label class="library-search-wrap utility-search"><span class="search-glyph">⌕</span><input id="saved-search" type="search" placeholder="Search your saved effects..." data-i18n-placeholder="savedSearchPlaceholder" /><button id="saved-search-clear" class="input-clear" type="button" aria-label="Clear search" hidden>×</button></label><select id="saved-sort" aria-label="Sort saved effects"><option value="savedAt" data-i18n="sortRecentlySaved">Recently saved</option><option value="az" data-i18n="sortAZ">A–Z</option><option value="rated" data-i18n="sortHighestRated">Highest rated</option></select><button class="text-button danger-text" id="clear-saved" type="button" data-i18n="clearSaved">Clear saved</button></div>
+        <div class="effects-grid" id="saved-grid"></div><div class="empty-state compact-empty" id="saved-empty" hidden><div class="empty-illustration heart-empty">♡</div><h3 data-i18n="savedEmptyTitle">Your collection starts here.</h3><p data-i18n="savedEmptyDescription">Save any effect with the bookmark icon and it will live here.</p><a href="#effects" class="primary-button small-button" data-i18n="browseEffects">Browse effects</a></div>
+      </section>
+
+      <section class="recent-section section-wrap utility-view" id="recent" hidden>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="recentKicker">PICK UP WHERE YOU LEFT OFF</span><h2 data-i18n="recentTitle">Recent searches<span class="heading-period">.</span></h2><p class="section-description" data-i18n="recentDescription">Your latest explorations, right where you need them.</p></div><button class="text-button danger-text" id="clear-recent" type="button" data-i18n="clearHistory">Clear history</button></div>
+        <div class="recent-search-list" id="recent-search-list"></div><div class="empty-state compact-empty" id="recent-empty" hidden><div class="empty-illustration search-empty">⌕</div><h3 data-i18n="recentEmptyTitle">A blank canvas.</h3><p data-i18n="recentEmptyDescription">Search the library and your recent searches will show up here.</p><a href="#effects" class="primary-button small-button" data-i18n="searchEffects">Search effects</a></div>
+      </section>
+
+      <section class="manifesto-section section-wrap">
+        <div class="manifesto-panel"><div class="manifesto-decoration">X<span>CSS</span></div><div class="manifesto-content"><span class="section-kicker" data-i18n="manifestoKicker">DESIGNED FOR THE DETAILS</span><h2 data-i18n="manifestoTitle">Good interfaces are felt<br />before they're understood.</h2><p data-i18n="manifestoDescription">A little movement. A thoughtful response. A moment of delight. XCSS is here for the details that make digital products feel alive.</p><a href="#effects" class="manifesto-link"><span data-i18n="manifestoLink">Find your next detail</span><span>↗</span></a></div><div class="manifesto-orb"></div><div class="manifesto-lines"></div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span></span><span class="brand-word">XCSS<span class="brand-period">.</span></span></a><p data-i18n="footerDescription">An interactive library for the little things that make the web feel special.</p><div class="footer-links"><a href="#effects" data-i18n="navEffects">Effects</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#saved" data-i18n="navSaved">Saved</a><a href="#recent" data-i18n="navRecent">Recent</a></div></div><div class="footer-bottom"><span>© <span id="current-year">2026</span> XCSS. <span data-i18n="footerRights">Crafted for the curious.</span></span><span class="built-by"><span data-i18n="builtWithCare">MADE WITH INTENTION</span><span class="footer-spark">✳</span><strong>Built by Xamir</strong></span></div></footer>
+  </div>
+
+  <div class="modal-backdrop" id="effect-modal-backdrop" hidden></div>
+  <section class="effect-modal" id="effect-modal" role="dialog" aria-modal="true" aria-labelledby="modal-effect-title" hidden>
+    <div class="modal-header"><div class="modal-breadcrumb"><span data-i18n="modalBreadcrumb">XCSS / EFFECT</span><span class="breadcrumb-slash">/</span><span id="modal-effect-id">XCSS-00001</span></div><div class="modal-header-actions"><button class="icon-button" id="modal-save" aria-label="Save effect" title="Save effect">♡</button><button class="icon-button" id="modal-share" aria-label="Share effect" title="Share effect">↗</button><button class="icon-button modal-close" id="modal-close" aria-label="Close dialog">×</button></div></div>
+    <div class="modal-body"><div class="modal-main-column"><div class="modal-title-row"><div><span id="modal-category" class="modal-category">BUTTONS</span><h2 id="modal-effect-title">Aurora Glow Button</h2><p id="modal-description" class="modal-description"></p></div><div class="modal-rating-summary"><div class="star-display" id="modal-stars" aria-label="No rating yet">☆☆☆☆☆</div><span id="modal-rating-meta">Rate this effect</span></div></div><div class="modal-preview-frame"><div class="modal-preview-toolbar"><span><i></i><i></i><i></i></span><span data-i18n="livePreview">LIVE PREVIEW</span><button id="rerun-preview" type="button" data-i18n="replay">↻ Replay</button></div><div class="modal-preview-stage" id="modal-preview"></div></div><div class="modal-code-section"><div class="code-heading"><div><span class="section-kicker" data-i18n="makeItYours">MAKE IT YOURS</span><h3 data-i18n="sourceCode">Source code</h3></div><button class="secondary-button copy-complete-button" id="copy-complete"><span>⧉</span><span data-i18n="copyComplete">Copy complete code</span></button></div><div class="code-tabs" role="tablist" aria-label="Source code tabs"><button class="code-tab active" data-code-tab="html" role="tab" aria-selected="true">HTML <span>01</span></button><button class="code-tab" data-code-tab="css" role="tab" aria-selected="false">CSS <span>02</span></button><button class="code-tab" data-code-tab="js" role="tab" aria-selected="false">JS <span>03</span></button></div><div class="code-viewer"><div class="code-viewer-top"><span class="code-file-name" id="code-file-name">index.html</span><div><button class="code-action" id="copy-code"><span>⧉</span><span data-i18n="copyCode">Copy</span></button><button class="code-action" id="download-code"><span>↓</span><span data-i18n="download">Download</span></button></div></div><pre class="code-pre"><code id="code-content"></code></pre></div><div class="download-actions"><button class="download-option" id="download-css"><span class="download-file-icon">{ }</span><span><strong data-i18n="downloadCSS">Download CSS</strong><small>.css · Styles only</small></span><span class="download-arrow">↓</span></button><button class="download-option" id="download-html"><span class="download-file-icon">⌘</span><span><strong data-i18n="downloadHTMLCSS">HTML + CSS</strong><small>.html · Ready to run</small></span><span class="download-arrow">↓</span></button><button class="download-option" id="download-package"><span class="download-file-icon">▣</span><span><strong data-i18n="downloadPackage">Complete package</strong><small>.zip · All source files</small></span><span class="download-arrow">↓</span></button></div></div></div>
+      <aside class="modal-side-column"><div class="detail-card"><span class="section-kicker" data-i18n="effectDetails">EFFECT DETAILS</span><div class="detail-stat-row"><span data-i18n="detailDifficulty">Difficulty</span><strong id="detail-difficulty">Beginner</strong></div><div class="detail-stat-row"><span data-i18n="detailType">Type</span><strong id="detail-type">CSS only</strong></div><div class="detail-stat-row"><span data-i18n="detailVersion">Effect ID</span><strong id="detail-id">XCSS-00001</strong></div><div class="detail-stat-row"><span data-i18n="detailUpdated">Created</span><strong id="detail-created">Oct 2026</strong></div></div><div class="detail-card"><span class="section-kicker" data-i18n="techniques">TECHNIQUES</span><div class="tag-cloud" id="modal-tags"></div></div><div class="detail-card rating-card"><span class="section-kicker" data-i18n="yourRating">YOUR RATING</span><p data-i18n="ratingPrompt">How would you rate this effect?</p><div class="rating-picker" id="rating-picker" role="radiogroup" aria-label="Rate this effect"><button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button></div><div class="rating-thanks" id="rating-thanks" hidden data-i18n="ratingThanks">Your rating is saved on this device.</div></div><div class="detail-card"><span class="section-kicker" data-i18n="relatedEffects">RELATED EFFECTS</span><div class="related-list" id="related-effects"></div></div></aside></div>
+  </section>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript-message">XCSS needs JavaScript to render the interactive effects library. Please enable JavaScript and reload.</div></noscript>
+  <script src="js/catalog.js"></script>
+  <script src="js/new-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
